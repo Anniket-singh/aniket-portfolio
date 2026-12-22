@@ -28,7 +28,7 @@ const config = {
 
   // for github stars button
   githubUsername: "Anniket-singh",
-  githubRepo: "3d-portfolio",
+  githubRepo: "aniket-portfolio",
 
   get ogImg() {
     return this.site + "/assets/seo/og-image.png";
