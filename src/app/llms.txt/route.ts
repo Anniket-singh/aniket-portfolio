@@ -48,7 +48,6 @@ export function GET() {
     `- GitHub: ${config.social.github}`,
     `- LinkedIn: ${config.social.linkedin}`,
     `- X: ${config.social.twitter}`,
-    `- Instagram: ${config.social.instagram}`,
     "",
   ].join("\n");
 

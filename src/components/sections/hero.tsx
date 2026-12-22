@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 import React from "react";
 import { Button } from "../ui/button";
-import { File, Github, Linkedin } from "lucide-react";
+import { File } from "lucide-react";
 import {
   Tooltip,
   TooltipContent,
@@ -92,9 +92,7 @@ const HeroSection = () => {
             </div>
             <div className="mt-8 flex flex-col gap-3 w-fit">
               <Link
-                href={
-                  "https://drive.google.com/file/d/1MTSsUA8V7Po2AsNXT8kZ5sLOpzC8l7qm/view?usp=sharing"
-                }
+                href={config.resumeUrl}
                 target="_blank"
                 className="flex-1"
               >
