@@ -8,7 +8,9 @@ import SiteFrame from "@/components/site-frame";
 import GitHubStars from "@/components/header/github-stars";
 import { Providers } from "@/components/providers";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { UMAMI_SRC } from "@/lib/umami";
+import { getUmamiConfig } from "@/lib/umami";
+
+const umami = getUmamiConfig();
 
 /* Body/base font — Space Grotesk, bound to --font-sans (applied as `font-sans`
  * on <html>). Everything that isn't a heading inherits this. */
@@ -95,11 +97,11 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        {process.env.UMAMI_SITE_ID && (
+        {umami && (
           <Script
             defer
-            src={UMAMI_SRC}
-            data-website-id={process.env.UMAMI_SITE_ID}
+            src={umami.scriptUrl}
+            data-website-id={umami.siteId}
           />
         )}
       </head>

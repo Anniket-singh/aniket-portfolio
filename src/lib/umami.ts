@@ -1,8 +1,22 @@
-export const UMAMI_SRC =
-  process.env.UMAMI_DOMAIN || "https://umami.nareshkhatri.dev/script.js";
+type UmamiConfig = { scriptUrl: string; siteId: string };
 
-// script url and collect api share an origin. never throw on a malformed
-// UMAMI_DOMAIN — this module is imported by the root layout
-export const UMAMI_ORIGIN = URL.canParse(UMAMI_SRC)
-  ? new URL(UMAMI_SRC).origin
-  : "";
+/** Umami is opt-in and needs both the owner's script URL and site ID. */
+export function getUmamiConfig(
+  scriptUrl = process.env.UMAMI_DOMAIN?.trim(),
+  siteId = process.env.UMAMI_SITE_ID?.trim(),
+): UmamiConfig | null {
+  if (!scriptUrl || !siteId) return null;
+
+  try {
+    const url = new URL(scriptUrl);
+    if (
+      (url.protocol !== "https:" && url.protocol !== "http:") ||
+      !url.hostname ||
+      url.username ||
+      url.password
+    ) return null;
+    return { scriptUrl: url.toString(), siteId };
+  } catch {
+    return null;
+  }
+}

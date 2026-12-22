@@ -8,7 +8,6 @@ import ElasticCursor from "@/components/ui/ElasticCursor";
 import RadialMenu from "@/components/radial-menu/index";
 import MotionNudge from "@/components/motion-nudge";
 import PromoToast from "@/components/promo-toast";
-import Analytics from "@/components/analytics";
 import { usePerfProfile } from "@/hooks/use-perf-profile";
 
 export default function AppOverlays() {
@@ -34,7 +33,6 @@ export default function AppOverlays() {
       {isHome && <RadialMenu />}
       {isHome && <MotionNudge />}
       <PromoToast />
-      <Analytics />
     </>
   );
 }

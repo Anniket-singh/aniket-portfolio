@@ -30,7 +30,7 @@
 - **Light & Dark Mode** — Full theme support with cheeky disclaimer toasts
 - **Responsive** — Works across all screen sizes
 - **Contact Form** — Email delivery via Resend
-- **Analytics** _(optional)_ — Umami analytics integration
+- **Analytics** _(optional)_ — owner-configured Umami and Google Analytics integrations
 
 ## 🛠️ Tech Stack
 
@@ -79,8 +79,9 @@
     |---|---|---|
     | `RESEND_API_KEY` | Yes | API key from [Resend](https://resend.com) for the contact form |
     | `NEXT_PUBLIC_WS_URL` | No | WebSocket server URL for realtime features (cursors, chat, presence) |
-    | `UMAMI_DOMAIN` | No | Umami analytics script URL |
-    | `UMAMI_SITE_ID` | No | Umami website ID |
+    | `UMAMI_DOMAIN` | No | Full HTTP(S) URL of the portfolio owner's Umami script; requires `UMAMI_SITE_ID` |
+    | `UMAMI_SITE_ID` | No | Portfolio owner's Umami website ID; requires `UMAMI_DOMAIN` |
+    | `NEXT_PUBLIC_GA_ID` | No | Google Analytics measurement ID |
 
 4. **Run the development server:**
 
@@ -205,5 +206,3 @@ If you'd like to contribute or suggest improvements, feel free to open an issue 
 This project is open source and available under the [MIT License](LICENSE).
 
 If you use this portfolio, a credit or link back to the [original repo](https://github.com/Naresh-Khatri/3d-portfolio) would be much appreciated ❤️
-
-Note on analytics: a deployed copy reports its own hostname once per browser (nothing else — no visitor, page, or referrer data) so I can see where the template gets used.
