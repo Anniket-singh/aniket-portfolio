@@ -26,10 +26,6 @@ const config = {
   site: "https://aniketsingh.dev",
   resumeUrl: "https://drive.google.com/file/d/1ZTAsmuMcuthhd_FGmy7rM6xRPj3flPH8/view?usp=drive_link",
 
-  // for github stars button
-  githubUsername: "Anniket-singh",
-  githubRepo: "aniket-portfolio",
-
   get ogImg() {
     return this.site + "/assets/seo/og-image.png";
   },

@@ -193,7 +193,7 @@ export function createKeyboardMotion(
   document.addEventListener("visibilitychange", onVisibility);
   api.setNodeVisible(scene.boardId, false);
   return {
-    // hide until socket connected + counts received
+    // Hide the counter until the keyboard scene is ready.
     setCounterEnabled(enabled: boolean) {
       if (disposed || enabled === counterEnabled) return;
       counterEnabled = enabled;

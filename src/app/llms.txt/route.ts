@@ -1,7 +1,6 @@
 import { config } from "@/data/config";
 import { EDUCATION_ACHIEVEMENTS } from "@/data/constants";
 import projects from "@/data/projects";
-import { getBlogPosts } from "@/lib/mdx";
 
 export function GET() {
   const projectLines = projects.map((p) => {
@@ -18,10 +17,6 @@ export function GET() {
     "",
   ]);
 
-  const posts = getBlogPosts().map(
-    (post) => `- [${post.metadata.title}](${config.site}/blogs/${post.slug})`
-  );
-
   const body = [
     `# ${config.author}`,
     "",
@@ -36,10 +31,8 @@ export function GET() {
     "## Education & Achievements",
     "",
     ...education,
-    "## Writing",
+    "## Resume",
     "",
-    `- [Blog](${config.site}/blogs)`,
-    ...posts,
     `- [Resume](${config.site}/resume)`,
     "",
     "## Contact",
