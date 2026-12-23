@@ -95,6 +95,9 @@ const PROJECT_SKILLS = {
   springBoot: localBrand("Spring Boot", "springboot.svg"),
   springSecurity: localBrand("Spring Security", "springboot.svg"),
   oauth: textBrand("OAuth 2.0", "OAuth"),
+  jwt: textBrand("JWT", "JWT"),
+  qdrant: localBrand("Qdrant", "qdrant.svg"),
+  gemini: textBrand("Gemini API", "Gemini"),
   flyway: localBrand("Flyway", "flyway.svg"),
   azure: localBrand("Microsoft Azure", "azure.svg"),
   nginx: localBrand("Nginx", "nginx.svg"),
@@ -314,109 +317,100 @@ const projects: Project[] = [
     },
   },
   {
-    id: "unottr",
-    category: "Local-first desktop app",
-    title: "unottr",
-    src: "/assets/projects-screenshots/unottr/landing.webp",
-    screenshots: ["landing.webp"],
+    id: "open-twin",
+    category: "AI-Powered Professional Knowledge Clone",
+    title: "Open Twin",
+    src: "/assets/projects-screenshots/open-twin/scroll-preview.png",
+    screenshots: ["landing.png", "how-it-works.png", "features.png"],
     skills: {
-      frontend: [
-        PROJECT_SKILLS.ts,
-        PROJECT_SKILLS.react,
-        PROJECT_SKILLS.electron,
-        PROJECT_SKILLS.vite,
-        PROJECT_SKILLS.tailwind,
-        PROJECT_SKILLS.astro,
-      ],
+      frontend: [],
       backend: [
-        PROJECT_SKILLS.node,
-        PROJECT_SKILLS.sqlite,
-        PROJECT_SKILLS.drizzle,
-        PROJECT_SKILLS.ffmpeg,
-        PROJECT_SKILLS.aiSDK,
-        PROJECT_SKILLS.ollama,
-        PROJECT_SKILLS.cloudflare,
+        PROJECT_SKILLS.java,
+        PROJECT_SKILLS.springBoot,
+        PROJECT_SKILLS.springSecurity,
+        PROJECT_SKILLS.jwt,
+        PROJECT_SKILLS.postgres,
+        PROJECT_SKILLS.qdrant,
+        PROJECT_SKILLS.gemini,
       ],
     },
-    live: "https://unottr.pages.dev",
-    github: "https://github.com/Naresh-Khatri/unottr",
+    live: "https://open-twin-frontend.vercel.app/",
+    github: "https://github.com/Anniket-singh/openTWIN",
     get content() {
       return (
         <div>
           <TypographyP className="font-mono text-2xl text-center">
-            Private meeting memory — &quot;your meetings stay yours.&quot;
+            A document-powered AI knowledge platform that transforms professional
+            information into a private, conversational digital twin using
+            Retrieval-Augmented Generation.
           </TypographyP>
           <TypographyP className="font-mono ">
-            A desktop app that watches a folder for meeting recordings and turns
-            them into searchable, speaker-labelled transcripts with the video
-            playing beside them. No account, no sign-in, no background upload:
-            transcription, speaker separation and search all run on your own
-            machine. Built with Electron, React 19 and TypeScript, it ships
-            natively for Linux x64 and Apple Silicon and sells as a one-time
-            $79 license instead of a subscription.
+            Open Twin enables users to upload professional documents and interact
+            with their knowledge through conversational AI. Its Java 21 and
+            Spring Boot backend manages document processing, authentication,
+            data persistence, and AI-powered retrieval.
           </TypographyP>
           <ProjectsLinks live={this.live} repo={this.github} />
 
-          <TypographyH3 className="my-4 mt-8">
-            Drop a file, get a transcript
-          </TypographyH3>
+          <TypographyH3 className="my-4 mt-8">Application overview</TypographyH3>
           <p className="font-mono mb-2">
-            Any new file in a watched folder is probed, transcribed and diarized
-            on its own, with no import step or start button. Every pipeline stage
-            (discover → probe → extract → detect speech → transcribe → diarize →
-            merge → index) is a persisted queue state, so a crash resumes at a
-            stage boundary instead of starting over. Whisper runs on Vulkan or
-            Metal in ~30s VAD-aligned chunks, each written to SQLite as it lands,
-            inside a forked utility process, so a native crash kills one job and
-            not the app. Speaker identification uses Sortformer on a Vulkan GPU
-            (a five-minute sample in under 6 seconds) with sherpa-onnx as the CPU
-            fallback, and named speakers are recognised in later meetings by
-            voiceprint.
+            A look at Open Twin&apos;s public landing page and the product workflow.
           </p>
           <SlideShow
             images={[
-              `${BASE_PATH}/unottr/transcript.png`,
-              `${BASE_PATH}/unottr/library.png`,
+              `${BASE_PATH}/open-twin/landing.png`,
+              `${BASE_PATH}/open-twin/how-it-works.png`,
+              `${BASE_PATH}/open-twin/features.png`,
             ]}
           />
 
           <TypographyH3 className="my-4 mt-8">
-            Search every word, land on the exact second
+            Document ingestion &amp; knowledge processing
           </TypographyH3>
           <p className="font-mono mb-2">
-            Full-text search (SQLite FTS5) across every transcript, summary and
-            note opens the recording at the matching timestamp. A command palette,
-            a player with speaker bands on the scrub bar and frame previews on
-            hover, and reversible glossary rules for names and acronyms all make
-            the library quicker to work with. Transcripts export as
-            TXT/JSON/SRT/VTT and mirror to Markdown notes.
+            The platform accepts PDF, DOCX, and TXT documents, extracts their
+            text, and divides it into chunks for retrieval. Generated embeddings
+            help build a searchable personal knowledge base from the uploaded
+            material.
           </p>
 
           <TypographyH3 className="my-4 mt-8">
-            Optional AI with citations that cannot lie
+            Retrieval-Augmented Generation
           </TypographyH3>
           <p className="font-mono mb-2">
-            Nothing touches a model until you ask. Overviews and Ask threads run
-            on a connection you choose: Ollama or LM Studio on the same machine,
-            your own OpenAI/Anthropic/Mistral key, or an installed Claude Code,
-            Codex or Antigravity CLI sandboxed in a temp directory. The model only
-            sees segment IDs, which resolve to timestamps in one place, and any
-            citation that doesn&apos;t resolve is dropped, so it can never invent
-            a confident link into the wrong minute. Before the first send, a
-            consent panel shows the exact payload; audio, video and frames never
-            leave the device.
+            Gemini embeddings represent document chunks for semantic search in
+            Qdrant. Relevant context is retrieved and supplied to the language
+            model to ground conversational responses in the user&apos;s documents.
           </p>
-          <SlideShow
-            images={[
-              `${BASE_PATH}/unottr/overview.png`,
-              `${BASE_PATH}/unottr/ai-connection.png`,
-            ]}
-          />
+
+          <TypographyH3 className="my-4 mt-8">
+            Authentication &amp; data isolation
+          </TypographyH3>
+          <p className="font-mono mb-2">
+            Spring Security and JWT-based authentication protect application
+            access. Document-level permissions and per-user vector retrieval
+            filters help restrict document access to the appropriate user.
+          </p>
+
+          <TypographyH3 className="my-4 mt-8">
+            Persistence &amp; source attribution
+          </TypographyH3>
+          <p className="font-mono mb-2">
+            PostgreSQL stores relational application data using Spring Data JPA
+            and Hibernate, while Qdrant stores vector representations for
+            retrieval. Responses include source references to the documents used
+            to provide context.
+          </p>
+
+          <TypographyH3 className="my-4 mt-8">Cloud deployment</TypographyH3>
+          <p className="font-mono mb-2">
+            The frontend is deployed on Vercel, the Spring Boot backend on Render,
+            and vector storage uses Qdrant Cloud.
+          </p>
         </div>
       );
     },
-  },
-  {
+  },  {
     id: "codingducks",
     category: "Real-time coding platform",
     title: "Coding Ducks",
