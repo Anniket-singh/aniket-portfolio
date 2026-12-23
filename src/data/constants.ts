@@ -289,6 +289,50 @@ using use = useUsing("use")`,
   },
 };
 
+// Ordered portfolio keyboard and HTML fallback skills. Kept separate from the
+// shared registry above so existing project and experience badges stay valid.
+const keyboardSkillEntries = [
+  ["java", "Java", "Object-oriented programming and backend application development with Java 21.", "#D97828", "java.svg"],
+  ["springboot", "Spring Boot", "Secure REST APIs and production-oriented backend applications.", "#6DB33F", "springboot.svg"],
+  ["springai", "Spring AI", "Integrating AI models and generative AI capabilities into Spring applications.", "#285D39", "springai.png"],
+  ["python", "Python", "Scripting, automation and application development.", "#3776AB", "python.svg"],
+  ["js", "JavaScript", "Interactive web applications and frontend functionality.", "#F7DF1E", "js.svg"],
+  ["ts", "TypeScript", "Type-safe JavaScript application development.", "#3178C6", "ts.svg"],
+  ["postgres", "PostgreSQL", "Relational data persistence, SQL and database design.", "#336791", "postgres.svg"],
+  ["redis", "Redis", "Caching, asynchronous processing, streams and sorted sets.", "#DC382D", "redis.svg"],
+  ["kafka", "Kafka", "Event-driven architecture and distributed message streaming.", "#292929", "kafka.svg"],
+  ["qdrant", "Qdrant", "Vector storage, semantic search and AI retrieval pipelines.", "#A92751", "qdrant.svg"],
+  ["flyway", "Flyway", "Version-controlled database schema migrations.", "#CC0200", "flyway.svg"],
+  ["maven", "Maven", "Java dependency management and build automation.", "#8B2855", "maven.svg"],
+  ["docker", "Docker", "Containerization and multi-service application deployment.", "#2496ED", "docker.svg"],
+  ["linux", "Linux", "Server environments and command-line operations.", "#E8BC32", "linux.svg"],
+  ["nginx", "Nginx", "Reverse proxying and web application routing.", "#009639", "nginx.svg"],
+  ["azure", "Microsoft Azure", "Cloud infrastructure and containerized application deployment.", "#0078D4", "azure.svg"],
+  ["aws", "AWS", "Cloud computing services and architecture fundamentals.", "#232F3E", "aws.svg"],
+  ["gcp", "Google Cloud", "Cloud infrastructure and platform fundamentals.", "#E4E8EF", "gcp.svg"],
+  ["git", "Git", "Version control and collaborative development workflows.", "#F05032", "git.svg"],
+  ["intellij", "IntelliJ IDEA", "Java development, debugging and code analysis.", "#17171C", "intellij.svg"],
+  ["postman", "Postman", "REST API testing and endpoint validation.", "#FF6C37", "postman.svg"],
+  ["cicd", "CI/CD", "Continuous integration and automated delivery workflows.", "#6254B8", "cicd.svg"],
+  ["vue", "Vue", "Component-based frontend application development.", "#42B883", "vue.svg"],
+  ["bun", "Bun", "JavaScript and TypeScript runtime and development tooling.", "#F1D5B5", "bun.svg"],
+ ] as const;
+
+const KEYBOARD_COLOR_OVERRIDES: Partial<Record<(typeof keyboardSkillEntries)[number][0], string>> = {
+  java: "#F1E5CB",
+  springai: "#202B40",
+  azure: "#E8EDF5",
+  postgres: "#252938",
+  gcp: "#374151",
+};
+
+export const KEYBOARD_SKILLS: Skill[] = keyboardSkillEntries.map(([name, label, shortDescription, color, logo], index) => ({
+  id: index + 1, name, label, shortDescription, color,
+  icon: `/assets/keyboard/logos/${logo}`,
+  keyboardIcon: `/assets/keyboard/logos/${logo}`,
+  keyboardColor: KEYBOARD_COLOR_OVERRIDES[name] ?? color,
+}));
+
 export type Experience = {
   id: number;
   // multiple periods = returning stint, avoids a duplicate card
