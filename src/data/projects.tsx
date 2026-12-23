@@ -78,7 +78,28 @@ const brand = (title: string, file: string): Skill => ({
   fg: "white",
   icon: <MaskIcon src={`/assets/logos/${file}`} title={title} />,
 });
+const localBrand = (title: string, file: string): Skill => ({
+  title,
+  bg: "black",
+  fg: "white",
+  icon: <MaskIcon src={`/assets/keyboard/logos/${file}`} title={title} />,
+});
+const textBrand = (title: string, mark: string): Skill => ({
+  title,
+  bg: "black",
+  fg: "white",
+  icon: <span className="text-[10px] font-bold leading-none">{mark}</span>,
+});
 const PROJECT_SKILLS = {
+  java: localBrand("Java 21", "java.svg"),
+  springBoot: localBrand("Spring Boot", "springboot.svg"),
+  springSecurity: localBrand("Spring Security", "springboot.svg"),
+  oauth: textBrand("OAuth 2.0", "OAuth"),
+  flyway: localBrand("Flyway", "flyway.svg"),
+  azure: localBrand("Microsoft Azure", "azure.svg"),
+  nginx: localBrand("Nginx", "nginx.svg"),
+  caddy: textBrand("Caddy", "Caddy"),
+  // Existing project technologies follow.
   next: brand("Next.js", "nextdotjs-mono.svg"),
   chakra: brand("Chakra UI", "chakra-ui-mono.svg"),
   node: brand("Node.js", "nodedotjs-mono.svg"),
@@ -196,95 +217,98 @@ export type Project = {
 };
 const projects: Project[] = [
   {
-    id: "storekit",
-    category: "Commerce platform",
-    title: "StoreKit",
-    src: "/assets/projects-screenshots/storekit/landing.png",
-    screenshots: ["landing.png"],
+    id: "reachdock",
+    category: "Email Scheduling & Campaign Platform",
+    title: "ReachDock",
+    src: "/assets/projects-screenshots/reachdock/dashboard-overview.png",
+    screenshots: ["dashboard-overview.png"],
     skills: {
-      frontend: [
-        PROJECT_SKILLS.ts,
-        PROJECT_SKILLS.next,
-        PROJECT_SKILLS.react,
-        PROJECT_SKILLS.reactNative,
-        PROJECT_SKILLS.tailwind,
-      ],
+      frontend: [localBrand("React", "react.svg")],
       backend: [
-        PROJECT_SKILLS.hono,
-        PROJECT_SKILLS.trpc,
-        PROJECT_SKILLS.drizzle,
+        PROJECT_SKILLS.java,
+        PROJECT_SKILLS.springBoot,
+        PROJECT_SKILLS.springSecurity,
+        PROJECT_SKILLS.oauth,
         PROJECT_SKILLS.postgres,
         PROJECT_SKILLS.redis,
-        PROJECT_SKILLS.betterAuth,
-        PROJECT_SKILLS.cloudflare,
+        PROJECT_SKILLS.flyway,
         PROJECT_SKILLS.docker,
+        PROJECT_SKILLS.azure,
+        PROJECT_SKILLS.nginx,
+        PROJECT_SKILLS.caddy,
       ],
     },
-    live: "https://storekit.app/",
-    // Private repo (commercial product) — intentionally no public source link
+    live: "https://reachdock.indiasouthcentral.cloudapp.azure.com/",
+    github: "https://github.com/Anniket-singh/ReachDock",
     get content() {
       return (
         <div>
           <TypographyP className="font-mono text-2xl text-center">
-            A production-grade, multi-tenant commerce platform — Shopify-class,
-            built solo.
+            A backend-first email scheduling and campaign platform built around
+            asynchronous processing, reliability, and secure delivery.
           </TypographyP>
           <TypographyP className="font-mono ">
-            Architected and built end-to-end as a single engineer: a
-            pnpm/Turborepo monorepo spanning 6 applications and 11 shared
-            packages — merchant dashboard, customer storefront, headless REST
-            API, and two React Native apps (customer + POS) — with a shared
-            type-safe core (54-table Drizzle/Postgres schema, 33 tRPC v11
-            routers, end-to-end inference). ~238K lines of TypeScript powering 4
-            storefront verticals: e-commerce, food delivery, quick-commerce, and
-            digital goods.
+            ReachDock combines a React frontend with Java 21 and Spring Boot REST
+            APIs to support email composition, bulk campaigns, drafts, scheduled
+            delivery, and sender management. It separates email delivery work
+            from synchronous API requests while providing a web interface for
+            managing email workflows.
           </TypographyP>
           <ProjectsLinks live={this.live} repo={this.github} />
 
-          <TypographyH3 className="my-4 mt-8">Payments &amp; reliability</TypographyH3>
+          <TypographyH3 className="my-4 mt-8">Application dashboard</TypographyH3>
           <p className="font-mono mb-2">
-            A PhonePe payment integration with OAuth2 token exchange, Redis-cached
-            per-store tokens, and idempotency keys on orders/transactions/refunds
-            so checkout survives refreshes and duplicate webhooks without
-            double-charging. Payment credentials are encrypted at rest and webhook
-            signatures verified to prevent tampering, with a BullMQ/Redis async
-            layer (5 retries, exponential backoff) driving notifications and order
-            jobs — every webhook event logged for replay.
+            ReachDock workspace overview.
           </p>
-          <SlideShow
-            images={[
-              `${BASE_PATH}/storekit/orders.png`,
-              `${BASE_PATH}/storekit/login.png`,
-            ]}
+          <Image
+            src={`${BASE_PATH}/reachdock/dashboard-overview.png`}
+            alt="ReachDock workspace overview dashboard"
+            width={1917}
+            height={903}
+            className="my-2 h-auto w-full rounded-xl ring-1 ring-border"
+            sizes="(max-width: 768px) 100vw, 896px"
           />
 
-          <TypographyH3 className="my-4 mt-8">AI storefront generation</TypographyH3>
+          <TypographyH3 className="my-4 mt-8">Asynchronous delivery pipeline</TypographyH3>
           <p className="font-mono mb-2">
-            <em>In progress.</em> An agentic generator where an LLM writes real
-            storefront code inside isolated container sandboxes, gated by a
-            type-check + lint pass so broken code never lands — then deploys each
-            store programmatically as its own Cloudflare Worker through a
-            queue-driven pipeline, with a fleet health monitor that auto-rolls-back
-            failing deployments within minutes.
+            Scheduled email processing uses Redis Sorted Sets, with Redis Streams
+            supporting asynchronous delivery workflows. Background processing
+            keeps delivery work separate from the synchronous REST API request
+            path.
           </p>
 
-          <TypographyH3 className="my-4 mt-8">Domain modeling &amp; breadth</TypographyH3>
+          <TypographyH3 className="my-4 mt-8">Reliability &amp; fault tolerance</TypographyH3>
           <p className="font-mono mb-2">
-            An explicit order state-machine spans the 4 verticals with
-            illegal-transition guards, fronted by a typed event bus and a
-            per-store plugin registry for pluggable lifecycle behavior without
-            touching core code. The merchant dashboard ships a visual theme
-            builder, analytics, inventory, coupons, abandoned-cart recovery, and
-            Pixie — an in-product AI agent that manages the store via tool-calling
-            over live data. The POS app does Bluetooth ESC/POS thermal printing,
-            mDNS/TCP printer discovery, and barcode scanning.
+            The Transactional Outbox pattern, exponential-backoff retries, and
+            job recovery mechanisms support resilient background processing. A
+            configured sender limit of 500 emails per hour helps constrain
+            sending volume; this is a configuration value, not a throughput
+            benchmark.
           </p>
-          <SlideShow
-            images={[
-              `${BASE_PATH}/storekit/storefront.png`,
-              `${BASE_PATH}/storekit/themes.png`,
-            ]}
-          />
+
+          <TypographyH3 className="my-4 mt-8">Authentication &amp; security</TypographyH3>
+          <p className="font-mono mb-2">
+            Spring Security and Google OAuth 2.0 provide authentication. SMTP
+            credentials are encrypted with AES/GCM, and sender configuration is
+            managed through the application without exposing credential values.
+          </p>
+
+          <TypographyH3 className="my-4 mt-8">Database &amp; persistence</TypographyH3>
+          <p className="font-mono mb-2">
+            PostgreSQL provides relational persistence, with schema changes
+            managed through seven version-controlled Flyway migrations.
+          </p>
+
+          <TypographyH3 className="my-4 mt-8">Cloud deployment &amp; infrastructure</TypographyH3>
+          <p className="font-mono mb-2">
+            Deployed on Microsoft Azure with Docker Compose, the application
+            uses Spring Boot, PostgreSQL, Redis, Nginx, and Caddy services and is
+            accessible over HTTPS.
+          </p>
+          <p className="font-mono mb-2 mt-8 text-center">
+            ReachDock is live, with ongoing improvements to the frontend
+            experience and interface.
+          </p>
         </div>
       );
     },
