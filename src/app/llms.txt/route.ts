@@ -1,5 +1,5 @@
 import { config } from "@/data/config";
-import { EXPERIENCE } from "@/data/constants";
+import { EDUCATION_ACHIEVEMENTS } from "@/data/constants";
 import projects from "@/data/projects";
 import { getBlogPosts } from "@/lib/mdx";
 
@@ -9,11 +9,11 @@ export function GET() {
     return `- [${p.title}](${p.live}): ${p.category}${source}`;
   });
 
-  const experience = EXPERIENCE.flatMap((e) => [
-    `### ${e.title}, ${e.company}`,
-    e.periods.map((p) => `${p.start} - ${p.end}`).join(", "),
-    "",
-    ...e.description.map((d) => `- ${d}`),
+  const education = EDUCATION_ACHIEVEMENTS.flatMap((entry) => [
+    `### ${entry.title}${entry.organization ? ` — ${entry.organization}` : ""}`,
+    ...(entry.period ? [entry.period] : []),
+    entry.description,
+    ...(entry.details?.map((detail) => `- ${detail}`) ?? []),
     "",
   ]);
 
@@ -32,9 +32,9 @@ export function GET() {
     "",
     ...projectLines,
     "",
-    "## Experience",
+    "## Education & Achievements",
     "",
-    ...experience,
+    ...education,
     "## Writing",
     "",
     `- [Blog](${config.site}/blogs)`,

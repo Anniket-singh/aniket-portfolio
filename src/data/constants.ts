@@ -333,64 +333,21 @@ export const KEYBOARD_SKILLS: Skill[] = keyboardSkillEntries.map(([name, label, 
   keyboardColor: KEYBOARD_COLOR_OVERRIDES[name] ?? color,
 }));
 
-export type Experience = {
-  id: number;
-  // multiple periods = returning stint, avoids a duplicate card
-  periods: { start: string; end: string }[];
+export type EducationAchievement = {
+  id: string;
   title: string;
-  company: string;
-  description: string[];
-  skills: SkillNames[];
+  organization: string;
+  period?: string;
+  description: string;
+  details?: string[];
 };
 
-export const EXPERIENCE: Experience[] = [
-  {
-    id: 1,
-    periods: [
-      { start: "Oct 2026", end: "Present" },
-      { start: "Apr 2022", end: "Dec 2024" },
-    ],
-    title: "Freelance Full Stack Developer",
-    company: "Self-employed · Remote",
-    description: [
-      "Leading the build of an audit, tax and secretarial platform for a Malaysian CA firm.",
-      "Shipped 12+ client projects solo, from the first scoping call to deploy and handover.",
-      "Replaced spreadsheet workflows with dashboards, cutting weekly reporting from 6h to 30m.",
-      "Built admin panels and CMSs so non-technical clients could stop emailing me for edits.",
-      "Ran client infra on Docker, Nginx and Cloudflare at 99.9% uptime with nightly backups.",
-    ],
-    skills: [
-      SkillNames.NEXTJS,
-      SkillNames.REACT,
-      SkillNames.NODEJS,
-      SkillNames.POSTGRES,
-      SkillNames.TAILWIND,
-      SkillNames.DOCKER,
-      SkillNames.CLOUDFLARE,
-    ],
-  },
-  {
-    id: 2,
-    periods: [{ start: "Dec 2024", end: "Oct 2026" }],
-    title: "Full Stack Developer",
-    company: "OmniNexus Sdn Bhd · Kuala Lumpur",
-    description: [
-      "Built an in-browser image editor from scratch and cancelled a $6k/year SaaS plan.",
-      "Scaled the AI job pipeline to 3k+ tasks a day, with retries keeping failures under 1%.",
-      "Cut image load times by 45% with resized variants, AVIF and smarter CDN caching.",
-      "Rewrote slow database queries, taking key dashboards from 4s to under 600ms.",
-      "Shipped 30+ features end-to-end and set up CI with preview deploys for every PR.",
-    ],
-    skills: [
-      SkillNames.NEXTJS,
-      SkillNames.TS,
-      SkillNames.REACT,
-      SkillNames.NODEJS,
-      SkillNames.MONGODB,
-      SkillNames.DOCKER,
-      SkillNames.GCP,
-    ],
-  },
+export const EDUCATION_ACHIEVEMENTS: EducationAchievement[] = [
+  { id: "education", title: "Bachelor of Engineering (B.E.)", organization: "Nitte Meenakshi Institute of Technology (NMIT)", period: "September 2023 – August 2027 (Expected)", description: "Currently pursuing a Bachelor's degree in Information Science and Engineering, with a focus on computer science fundamentals, backend engineering and practical software development.", details: ["Bengaluru, Karnataka, India", "Branch: Information Science & Engineering", "Data Structures & Algorithms", "Object-Oriented Programming", "Operating Systems", "Computer Networks"] },
+  { id: "nptel", title: "NPTEL Elite — IIT Madras", organization: "AI: Constraint Satisfaction Problems", period: "2026", description: "Earned the NPTEL Elite certification in Artificial Intelligence: Constraint Satisfaction Problems." },
+  { id: "aws-academy", title: "AWS Academy Graduate", organization: "AWS Academy Cloud Architecting", period: "2025", description: "Completed the 60-hour AWS Academy Cloud Architecting program covering cloud architecture fundamentals." },
+  { id: "additional-certifications", title: "Additional Certifications", organization: "", description: "Google Cloud Foundations, Kubernetes, Terraform, DevSecOps and DevOps Essentials." },
+  { id: "goonj", title: "Goonj Drama Club — NMIT", organization: "Extracurricular Activities", description: "Active involvement in mono acting and street play performances, alongside content creation and public speaking—building communication, creativity and confidence." },
 ];
 
 export const themeDisclaimers = {
