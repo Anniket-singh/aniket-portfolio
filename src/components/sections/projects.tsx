@@ -122,7 +122,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
                 {project.skills.backend?.length > 0 && (
                   <div className="flex flex-col items-center md:items-start gap-2">
                     <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-medium">
-                      Backend
+                      {project.backendLabel ?? "Backend"}
                     </span>
                     <FloatingDock items={project.skills.backend} />
                   </div>

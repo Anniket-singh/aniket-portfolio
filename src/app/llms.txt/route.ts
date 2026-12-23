@@ -6,7 +6,8 @@ import { getBlogPosts } from "@/lib/mdx";
 export function GET() {
   const projectLines = projects.map((p) => {
     const source = p.github ? ` (source: ${p.github})` : "";
-    return `- [${p.title}](${p.live}): ${p.category}${source}`;
+    const projectLink = p.live && p.live !== "#" ? `[${p.title}](${p.live})` : p.title;
+    return `- ${projectLink}: ${p.category}${source}`;
   });
 
   const education = EDUCATION_ACHIEVEMENTS.flatMap((entry) => [
