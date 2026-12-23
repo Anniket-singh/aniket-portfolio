@@ -27,35 +27,35 @@ const unbounded = Unbounded({
 });
 
 export const metadata: Metadata = {
-  // pins every relative/OG url to the .dev origin so nothing canonicalises back to .site
-  metadataBase: new URL(config.site),
-  alternates: { canonical: "./" },
+  ...(config.site ? { metadataBase: new URL(config.site) } : {}),
   title: config.title,
   description: config.description.long,
   keywords: config.keywords,
   authors: [{ name: config.author }],
   openGraph: {
     title: config.title,
-    description: config.description.short,
-    url: config.site,
-    images: [
-      {
-        url: config.ogImg,
-        width: 800,
-        height: 600,
-        alt: "Portfolio preview",
-      },
-    ],
+    description: config.description.long,
+    ...(config.site ? { url: config.site } : {}),
+    ...(config.site ? {
+      images: [
+        {
+          url: config.ogImg,
+          width: 1200,
+          height: 630,
+          alt: "Aniket Singh's Java backend developer portfolio",
+        },
+      ],
+    } : {}),
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: config.title,
-    description: config.description.short,
-    images: [config.ogImg],
+    description: config.description.long,
+    ...(config.site ? { images: [config.ogImg] } : {}),
   },
   robots: {
-    index: true,
+    index: Boolean(config.site),
     follow: true,
   },
 };
@@ -65,10 +65,24 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: config.author,
-  url: config.site,
-  description: config.tagline,
+  ...(config.site ? { url: config.site } : {}),
+  description: config.description.long,
   sameAs: Object.values(config.social),
+  jobTitle: "Java Backend Developer",
+  email: config.email,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Bengaluru",
+    addressCountry: "IN",
+  },
+  affiliation: {
+    "@type": "EducationalOrganization",
+    name: "Nitte Meenakshi Institute of Technology",
+  },
+  knowsAbout: ["Java", "Spring Boot", "REST APIs", "Distributed systems", "AI-powered applications"],
 };
+
+const serializedPersonJsonLd = JSON.stringify(personJsonLd).replace(/</g, "\\u003c");
 
 export default function RootLayout({
   children,
@@ -88,7 +102,7 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializedPersonJsonLd }}
         />
         {umami && (
           <Script
