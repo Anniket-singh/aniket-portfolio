@@ -42,8 +42,9 @@ export async function POST(req: Request) {
       return Response.json({ error: zodError?.message }, { status: 400 });
 
     const { data: resendData, error: resendError } = await resend.emails.send({
-      from: "Porfolio <onboarding@resend.dev>",
+      from: "Aniket Singh's Portfolio <onboarding@resend.dev>",
       to: [config.email],
+      replyTo: zodData.email,
       subject: "Contact me from portfolio",
       react: EmailTemplate({
         fullName: zodData.fullName,
@@ -52,12 +53,12 @@ export async function POST(req: Request) {
       }) as React.ReactElement,
     });
 
-    if (resendError) {
+    if (resendError || !resendData?.id) {
       return Response.json({ error: "Failed to send email" }, { status: 500 });
     }
 
-    return Response.json(resendData);
-  } catch (error) {
-    return Response.json({ error }, { status: 500 });
+    return Response.json({ id: resendData.id });
+  } catch {
+    return Response.json({ error: "Failed to send email" }, { status: 500 });
   }
 }
